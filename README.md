@@ -90,7 +90,11 @@ Nodes gossip over ZeroMQ and sign bids with Ed25519. A PPO agent on each node de
 | 🥇 | CodeSangam 2026: 1st in DroidRush and Softablitz, 2nd in Webster and Logical Rhythm | 2026 |
 | 🥇 | CodeSangam 2025: 1st in DroidRush, Logical Rhythm and ContriHub | 2025 |
 | 🥇 | Winner, Hactivate and Galactic Heist (Botrush 3.0, MNNIT) | 2025 |
+| 🥇 | Winner, Robowars (Botrush 3.0, MNNIT) | 2025 |
+| 🏆 | 3rd place, DevJam, Weekend of Code (MNNIT) | 2025 |
+| 🏆 | Top 10, Hack36 9.0 (only first-year team in the offline round) | 2025 |
 | 🥇 | Winner, AIML Hackathon (Culrav/Avishkar, MNNIT) | 2024 |
+| 🥈 | Runner-up, Quintathlon mock interview (ES Society, MNNIT) | 2024 |
 
 ---
 
