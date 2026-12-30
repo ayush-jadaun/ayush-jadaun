@@ -1,6 +1,8 @@
 # Ayush Jadaun
 
-**Co-Founder & CTO @ [Dreamvator](https://dreamvator.com) · Building distributed systems, AI infrastructure, and developer tools**
+**Backend engineer. I build event pipelines, job queues and notification systems, and I load-test them before I call them fast.**
+
+Software Engineering Intern at **Flabs** · Co-Founder & CTO at [Dreamvator](https://dreamvator.com) · B.Tech ECE at MNNIT Allahabad (2028)
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-ayushjadaun.vercel.app-0E75B6?style=flat-square&logo=vercel&logoColor=white)](https://ayushjadaun.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ayush--jadaun-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-jadaun-677199311/)
@@ -9,100 +11,90 @@
 
 ---
 
-## About
+## Now: Flabs (Jun 2026 – present)
 
-I'm a 3rd-year ECE student at MNNIT Allahabad, currently building [Dreamvator](https://dreamvator.com) — aviation stealth startup. I architect and ship full production systems: from distributed job queues and multi-agent orchestration to mobile apps, payment infrastructure, and cloud deployments.
+Flabs makes software for diagnostic labs. I've merged 500+ pull requests there, across Go services, a Node backend and three React Native apps. That work lives in private repos, so here's what it is.
 
-My work sits at the intersection of **distributed systems**, **AI/ML**, and **systems engineering**. I care about building things that are technically rigorous and solve real problems.
+**Pulse**: the engagement analytics service behind every announcement, survey and feedback widget in Flabs' products. It replaced Frill.co.
 
-- Currently: CTO & Co-Founder at Dreamvator
-- Published: [`@psyqueue/core`](https://www.npmjs.com/package/@psyqueue/core) on npm and [`marlos`](https://pypi.org/project/marlos/) on PyPI
-- Executive at **Computer Coding Club, MNNIT Allahabad**
-- Open to collaboration opportunities in distributed systems, AI infrastructure, and full-stack engineering
+```
+widget / apps ──▶ track API (Go) ──▶ Redis Streams ──▶ worker (dedup, batch) ──▶ ClickHouse (raw + daily rollups)
+```
+
+- About 35 analytics endpoints for funnels, cohort retention, A/B tests and churn scores.
+- Raised worker throughput 4–5× (10k to 40–50k events/s) by batching Redis dedup checks into one call instead of one per event.
+- Load test on one machine: 80k+ events/s ingested at p99 ~4 ms, with 583,836 of 583,836 events stored.
+- Found and fixed a misconfigured circuit breaker that was silently dropping ~99.75% of production events.
+
+**Herald**: the notification service for email, SMS, WhatsApp and push.
+
+- A Go worker on AWS SQS with a dead-letter queue. It grew from 1 channel to 4, across 7 providers, without changing the core send loop.
+- Atomic claims and crash-recovery leases mean a worker that dies mid-send never causes a duplicate message.
+- Email opens and clicks are tracked with HMAC-signed links (~620k signatures/s per core in benchmarks).
+
+I also work on the lab staff, phlebotomist and patient apps (React Native, Expo), a sales CRM backend, a Google Business Profile manager for labs, and Slack bots on the Claude Agent SDK that triage bug reports.
 
 ---
 
 ## Projects
 
-### [`PsyQueue`](https://github.com/ayush-jadaun/psyqueue) — Micro-Kernel Distributed Job Queue
+### [`PsyQueue`](https://github.com/ayush-jadaun/psyqueue): a job queue where everything is a plugin
 [![npm version](https://img.shields.io/npm/v/@psyqueue/core.svg?style=flat-square)](https://www.npmjs.com/package/@psyqueue/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-Plugin-architecture job queue in TypeScript. ~500-line kernel with 20+ plugins covering DAG workflows, Saga compensation, multi-tenancy, circuit breakers, and exactly-once delivery. Outperforms BullMQ via fused `ackAndFetch` (2 Redis round-trips vs 3), hybrid list + sorted-set dequeue, and hash field packing (13 vs 30 fields per HGETALL). Ships SQLite/Redis/Postgres backends — zero infra to start.
+A ~500-line TypeScript kernel with 20+ plugins: DAG workflows, saga compensation, per-tenant fair scheduling, circuit breakers and idempotent enqueue. Starts on SQLite with no infrastructure, then moves to Redis or Postgres without code changes. In a fair benchmark against BullMQ (both on defaults), it runs 12,982 vs 12,276 jobs/s with an empty handler, and within a few percent once handlers do real work. [Run the benchmark yourself](https://github.com/ayush-jadaun/psyqueue#benchmark-results).
 
 `TypeScript` `Redis` `PostgreSQL` `SQLite` `Node.js`
 
----
-
-### [`DAIOS`](https://github.com/ayush-jadaun/daios) — Distributed Autonomous Intelligent Orchestration System
-[![Demo](https://img.shields.io/badge/Demo-Google%20Drive-4285F4?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1H6Zmum1GoUS-jChWQhtYEZOrBOjBfJpU)
-
-Multi-agent orchestration system where an Orchestra Agent decomposes tasks and assigns them to specialized Dev, Debug, and Ops agents via a Redis pub/sub message bus. Each agent runs a ReAct loop backed by Gemini 2.0 Flash with vector + session memory. Supports sequential and parallel execution with retry logic and fault-tolerant timeout budgets.
-
-`Python` `Node.js` `Redis` `FastAPI` `Docker` `Gemini`
-
----
-
-### [`MarlOS`](https://github.com/ayush-jadaun/MarlOS) — Multi-Agent Reinforcement Learning Operating System
+### [`MarlOS`](https://github.com/ayush-jadaun/MarlOS): a peer-to-peer compute network with no central scheduler
 [![PyPI](https://img.shields.io/pypi/v/marlos?style=flat-square)](https://pypi.org/project/marlos/)
 [![Demo](https://img.shields.io/badge/Demo-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/EGv7Z3kXv30)
 
-Fully decentralized P2P distributed OS — no central orchestrator. Nodes communicate via ZeroMQ gossip, authenticate with Ed25519 signatures, and self-heal by migrating jobs on failure. Each node runs a PPO agent (25-dim state vector) for cooperative bid/forward/defer decisions. Includes a fairness-aware economic layer (MarlCredits) with progressive taxation and starvation prevention. Built at Hack36 9.0.
+Nodes gossip over ZeroMQ and sign bids with Ed25519. A PPO agent on each node decides whether to bid on a job, forward it or defer it, and a backup node takes over when one fails. In simulation, the fairness layer cut the Gini coefficient of work from 0.822 to 0.549 with 100% of nodes participating. Built at Hack36 9.0.
 
 `Python` `PyTorch` `Stable Baselines3` `ZeroMQ` `Docker`
 
----
+### [`native-mate`](https://github.com/native-mate/native-mate): React Native components you own
+28 typed, themeable components you copy into your app, in the style of shadcn/ui. Ships with a CLI, MCP server, VS Code extension and [docs site](https://native-mate.vercel.app), all in one Turborepo.
 
-### [`TBuddy`](https://github.com/ayush-jadaun/tbuddy) — Multi-Agent Travel Planning System
-[![PyPI](https://img.shields.io/pypi/v/tbuddy?style=flat-square)](https://pypi.org/project/tbuddy/)
+`React Native` `TypeScript` `Turborepo` `Next.js`
 
-5 specialized agents (Weather, Events, Maps, Budget, Itinerary) orchestrated via Redis pub/sub with real-time SSE streaming. LangGraph-based stateful planning with MCP architecture. Each agent runs in an isolated Docker container with configurable replicas.
-
-`Python` `FastAPI` `Redis` `LangGraph` `Docker` `Gemini`
-
----
-
-### [`Dreamvator`](https://dreamvator.com) — Structured Pilot Training Platform
-[![Website](https://img.shields.io/badge/Website-dreamvator.com-1A3C6E?style=flat-square&logo=globe&logoColor=white)](https://dreamvator.com)
-STEALTH AVIATION STARTUP
-
-
+### More
+- [`DAIOS`](https://github.com/ayush-jadaun/daios): multi-agent orchestration (Dev, Debug and Ops agents) over a Redis message bus.
+- [`TBuddy`](https://github.com/ayush-jadaun/tbuddy): five travel-planning agents on LangGraph, streamed over SSE.
+- [`AllProfanity`](https://github.com/ayush-jadaun/allprofanity): a zero-dependency profanity filter for 9 languages, including native scripts. [![npm downloads](https://img.shields.io/npm/dw/allprofanity?style=flat-square&color=CB3837)](https://www.npmjs.com/package/allprofanity)
 
 ---
 
-### [`AllProfanity`](https://github.com/ayush-jadaun/allprofanity) — Multi-Language Profanity Filter
-[![npm version](https://img.shields.io/npm/v/allprofanity.svg?style=flat-square)](https://www.npmjs.com/package/allprofanity)
-[![npm downloads](https://img.shields.io/npm/dw/allprofanity?style=flat-square&color=CB3837)](https://www.npmjs.com/package/allprofanity)
+## Elsewhere
 
-Zero-dependency profanity filter supporting 9 languages (English, Hindi, Hinglish, Bengali, Tamil, Telugu, French, German, Spanish) including native scripts (Devanagari, Bengali, Tamil, Telugu). 160+ weekly downloads. Customizable word lists, character-level and word-level replacement, built entirely in TypeScript.
-
-`TypeScript` `Node.js` `npm`
+- **Dreamvator**, co-founder and CTO (Apr 2025 – present): a stealth aviation startup building structured pilot training. React Native, Node and AWS ECS.
+- **Goat Society**, freelance: built a Next.js perfume store with its admin panel on my own. About 180k visitors and 300+ orders in its first 3 months.
+- **Computer Coding Club, MNNIT**: third-year lead, organising Weekend of Code 2027.
 
 ---
 
-## Achievements
+## Hackathons
 
 | | Competition | Year |
 |---|---|---|
-| 🥇 | Winner — Hactivate, Botrush 3.0 (Robotics Club, MNNIT) | 2025 |
-| 🥇 | Winner — Galactic Heist, Botrush 3.0 (Astronomy Club, MNNIT) | 2025 |
-| 🥇 | Winner — Robowars, Botrush 3.0 (Robotics Club, MNNIT) | 2025 |
-| 🥇 | Triple Winner — CodeSangam 2025 (DroidRush, Logical Rhythm, ContriHub) | 2025 |
-| 🥇 | Winner — AIML Hackathon, Culrav/Avishkar (MNNIT) | 2024 |
-| 🥈 | Runner-up — Quinthalon Mock Interview, ES Society (MNNIT) | 2024 |
-| 🏆 | 2nd Runner-up — DevJam, Weekend of Code (MNNIT) | 2025 |
-| 🏆 | 10th Place — Hack36 9.0 | 2025 |
+| 🥉 | 3rd place, TrueFoundry Hackathon, IIT Bombay | 2026 |
+| 🏆 | 4th place, IIIT Delhi Hackathon | 2026 |
+| 🥇 | CodeSangam 2026: 1st in DroidRush and Softablitz, 2nd in Webster and Logical Rhythm | 2026 |
+| 🥇 | CodeSangam 2025: 1st in DroidRush, Logical Rhythm and ContriHub | 2025 |
+| 🥇 | Winner, Hactivate and Galactic Heist (Botrush 3.0, MNNIT) | 2025 |
+| 🥇 | Winner, AIML Hackathon (Culrav/Avishkar, MNNIT) | 2024 |
 
 ---
 
 ## Stack
 
 ```
-Languages     C++  Python  TypeScript  JavaScript  Rust
-Frontend      React  React Native  Next.js  Tailwind CSS
-Backend       Node.js  Express  FastAPI  PostgreSQL  MongoDB  Redis  Supabase
-AI / ML       PyTorch  TensorFlow  LangGraph  Stable Baselines3  Gemini
-DevOps        AWS (ECS · RDS · CloudFront)  Terraform  Docker  Nginx
+Languages     Go  TypeScript  Python  C++
+Backend       Node.js  Express  FastAPI  Redis  PostgreSQL  MongoDB  ClickHouse
+Messaging     Redis Streams  AWS SQS  Kafka
+Infra         AWS (ECS · SQS · SES · CloudFront)  Docker  Terraform  Nginx
+Frontend      React  Next.js  React Native (Expo)
 ```
 
 ---
@@ -113,7 +105,3 @@ DevOps        AWS (ECS · RDS · CloudFront)  Terraform  Docker  Nginx
   <img src="https://github-readme-stats.vercel.app/api?username=ayush-jadaun&show_icons=true&theme=tokyonight&count_private=true&hide_rank=false" height="150"/>
   <img src="https://github-readme-stats.vercel.app/api/top-langs?username=ayush-jadaun&layout=compact&theme=tokyonight" height="150"/>
 </div>
-
----
-
-<sub>📫 ayushjadaun6@gmail.com · [linkedin.com/in/ayush-jadaun-677199311](https://www.linkedin.com/in/ayush-jadaun-677199311/) · [ayushjadaun.vercel.app](https://ayushjadaun.vercel.app)</sub>
