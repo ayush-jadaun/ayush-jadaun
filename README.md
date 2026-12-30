@@ -2,7 +2,7 @@
 
 **Backend engineer. I build event pipelines, job queues and notification systems, and I load-test them before I call them fast.**
 
-Software Engineering Intern at **Flabs** · B.Tech ECE at MNNIT Allahabad (2028)
+Software Engineer (part-time) at **Flabs** · B.Tech ECE at MNNIT Allahabad (2028)
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-ayushjadaun.vercel.app-0E75B6?style=flat-square&logo=vercel&logoColor=white)](https://ayushjadaun.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ayush--jadaun-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-jadaun-677199311/)
@@ -11,7 +11,7 @@ Software Engineering Intern at **Flabs** · B.Tech ECE at MNNIT Allahabad (2028)
 
 ---
 
-## Now: Flabs (Jun 2026 – present)
+## Now: Flabs (part-time, Jun 2026 – present)
 
 Flabs makes software for diagnostic labs. I've merged 500+ pull requests there, across Go services, a Node backend and three React Native apps. That work lives in private repos, so here's what it is.
 
@@ -70,6 +70,14 @@ Nodes gossip over ZeroMQ and sign bids with Ed25519. A PPO agent on each node de
 
 - **Goat Society**, freelance: built a Next.js perfume store with its admin panel on my own. About 180k visitors and 300+ orders in its first 3 months.
 - **Computer Coding Club, MNNIT**: third-year lead, organising Weekend of Code 2027.
+
+---
+
+## Education
+
+- **MNNIT Allahabad**: B.Tech in Electronics and Communication Engineering, 2024 – 2028. CPI 7.6 through semester 4.
+- **Smt Sridevi Awasiya Vidyapeeth**: Class XII (CBSE), 2024. 93%.
+- **St. Francis Convent School**: Class X (CBSE), 2022. 96.2%.
 
 ---
 
