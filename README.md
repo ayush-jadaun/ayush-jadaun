@@ -68,7 +68,7 @@ Nodes gossip over ZeroMQ and sign bids with Ed25519. A PPO agent on each node de
 
 ## Elsewhere
 
-- **Goat Society**, freelance: built a Next.js perfume store with its admin panel on my own. About 180k visitors and 300+ orders in its first 3 months.
+- **[Goat Society](https://goatsociety.in)**, freelance: built and run an online perfume store in Next.js on my own, including its admin panel. Launched in September 2026: about 60k visitors in November, growing about 20% a month, 300 orders so far, and it runs on AWS for under $15 a month.
 - **Computer Coding Club, MNNIT**: third-year lead, organising Weekend of Code 2027.
 
 ---
